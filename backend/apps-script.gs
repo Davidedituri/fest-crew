@@ -36,8 +36,10 @@
 // ==================== INSTELLINGEN ====================
 const NOTIFICATION_EMAIL = "festcrew@outlook.be";  // waar de meldingen naartoe gaan
 const AFZENDER_NAAM = "Fest-Crew vzw";
-const STUUR_BEVESTIGING = true;                  // bevestigingsmail naar wie het formulier invult
+const STUUR_BEVESTIGING = false;                 // true = ook een bevestigingsmail naar wie het formulier invult
 const SHIFTS = ["Ochtend", "Avond", "Nacht"];    // moet gelijk zijn aan SHIFTS in assets/js/config.js
+const SHEET_ID = "1-M6wrFnBbCOaxiPV0Vi_EQT-ZguCQuHlF6cjwd53a2Q"; // het Google Sheet "Fest-Crew overzicht"
+function boek() { return SpreadsheetApp.openById(SHEET_ID); }
 // ======================================================
 
 const TAB = {
@@ -256,7 +258,7 @@ function tabel(rijen) {
 }
 
 function stuurMelding(onderwerp, titel, rijen, antwoordAan, tabNaam) {
-  const url = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  const url = boek().getUrl();
   const html =
     '<div style="font:15px/1.5 Arial,sans-serif;color:#1A1D24">' +
     '<h2 style="font-size:20px;margin:0 0 16px;color:#13213C">' + esc(titel) + "</h2>" +
@@ -287,7 +289,7 @@ function platteTekst(rijen) {
 /* ---------------------------------------------------------------- */
 
 function tab(key) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = boek();
   let sh = ss.getSheetByName(TAB[key]);
   if (!sh) sh = ss.insertSheet(TAB[key]);
   if (sh.getLastRow() === 0) maakKop(sh, key);
@@ -322,7 +324,7 @@ function maakKop(sh, key) {
 
 /* Tabblad met per event: aantal aanmeldingen en aantal per shift (rekent automatisch mee). */
 function maakOverzicht() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = boek();
   let sh = ss.getSheetByName(TAB.OVERZICHT);
   if (!sh) sh = ss.insertSheet(TAB.OVERZICHT, 0);
   sh.clear();
@@ -357,14 +359,14 @@ function onOpen() {
 function installeer() {
   ["VRIJ", "SHIFT", "FEST", "GOED", "VRAAG"].forEach(tab);
   maakOverzicht();
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = boek();
   const leeg = ss.getSheetByName("Blad1") || ss.getSheetByName("Sheet1");
   if (leeg && leeg.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(leeg);
   DriveApp.getFileById(ss.getId()); // vraagt meteen toestemming voor de Excel-export
 }
 
 function mailExcelKopie() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = boek();
   const datum = Utilities.formatDate(new Date(), "Europe/Brussels", "yyyy-MM-dd");
   const blob = UrlFetchApp.fetch(
     "https://docs.google.com/spreadsheets/d/" + ss.getId() + "/export?format=xlsx",
