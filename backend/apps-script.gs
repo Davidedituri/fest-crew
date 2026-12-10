@@ -131,7 +131,7 @@ function verwerkVrijwilliger(d) {
   const shiftTab = tab("SHIFT");
   events.forEach(function (ev) {
     const gekozen = ev.shifts || [];
-    const vinkjes = SHIFTS.map(function (s) { return gekozen.indexOf(s) !== -1 ? 1 : ""; });
+    const vinkjes = SHIFTS.map(function (s) { return gekozen.indexOf(s) !== -1 ? 1 : 0; });
     shiftTab.appendRow(veilig(
       [nu, ev.name, d.voornaam, d.achternaam, d.telefoon, d.email]
         .concat(vinkjes)
@@ -318,6 +318,7 @@ function maakKop(sh, key) {
   }
   if (key === "SHIFT") {
     sh.setColumnWidths(7, SHIFTS.length, 80);
+    sh.getRange(2, 7, sh.getMaxRows() - 1, SHIFTS.length).setNumberFormat('0;0;""'); // 1 = ja, 0 wordt niet getoond
     maakOverzicht();
   }
 }
@@ -336,7 +337,8 @@ function maakOverzicht() {
   const query = "select B, count(C), " + sommen.join(", ") +
     " where B is not null group by B order by B label count(C) 'Aanmeldingen', " + labels.join(", ");
   sh.getRange("A1").setValue("Overzicht per event (wordt automatisch bijgewerkt)").setFontWeight("bold").setFontSize(13);
-  sh.getRange("A3").setFormula('=IFERROR(QUERY(\'' + TAB.SHIFT + "'!A:" + laatste + ', "' + query + '", 1), "Nog geen aanmeldingen")');
+  const sep = /^en/.test(ss.getSpreadsheetLocale()) ? "," : ";"; // Belgische/Nederlandse instellingen gebruiken ;
+  sh.getRange("A3").setFormula("=IFERROR(QUERY('" + TAB.SHIFT + "'!A:" + laatste + sep + ' "' + query + '"' + sep + " 1)" + sep + ' "Nog geen aanmeldingen")');
   sh.getRange(3, 1, 1, 2 + SHIFTS.length).setFontWeight("bold").setBackground("#13213C").setFontColor("#FFFFFF");
   sh.setColumnWidth(1, 220);
 }
@@ -411,7 +413,7 @@ function veilig(rij) {
   return rij.map(function (v) {
     if (v instanceof Date || typeof v === "number") return v;
     let s = String(v == null ? "" : v).slice(0, 3000);
-    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    if (/^[=+\-@]/.test(s) || /^0\d/.test(s)) s = "'" + s; // ook gsm-nummers met 0 vooraan als tekst
     return s;
   });
 }
