@@ -101,7 +101,7 @@ De festivals op de startpagina (de line-up-affiche) en op `festivals.html` (de l
 ## Statistieken met Umami (gratis, zonder cookies)
 
 1. Maak een gratis account op [cloud.umami.is](https://cloud.umami.is) (Hobby-abonnement).
-2. **Add website** → naam *Fest-Crew*, domein bv. `festcrew.be`.
+2. **Add website** → naam *Fest-Crew*, domein bv. `fest-crew.com`.
 3. Kopieer de **Website ID** en plak die in `config.js` bij `UMAMI_WEBSITE_ID`.
 
 Umami telt bezoekers, pagina's en herkomst, plus deze klikken en acties:
@@ -125,7 +125,7 @@ git push -u origin main
 
 Op GitHub: **Settings → Pages → Branch: main / (root) → Save**.
 
-**Eigen domein (festcrew.be):** vul het in bij Settings → Pages → *Custom domain* en volg de DNS-stappen van GitHub. Gebruik je een ander domein, pas dan `SITE_URL` aan in `robots.txt`, `sitemap.xml` en de `og:`-tags.
+**Eigen domein (fest-crew.com):** vul het in bij Settings → Pages → *Custom domain* en volg de DNS-stappen van GitHub. Gebruik je een ander domein, pas dan `SITE_URL` aan in `robots.txt`, `sitemap.xml` en de `og:`-tags.
 
 ---
 
