@@ -12,7 +12,7 @@ window.FESTCREW = {
 
   /* 2. Umami-statistieken (gratis, zonder cookies).
         Plak hier je Website ID uit umami.is (zie README.md). */
-  UMAMI_WEBSITE_ID: "",
+  UMAMI_WEBSITE_ID: "1c267ed2-8066-4927-9c22-345eb3c57bbe",
   UMAMI_SCRIPT: "https://cloud.umami.is/script.js",
 
   /* 3. Shiften waaruit vrijwilligers per event kunnen kiezen.
