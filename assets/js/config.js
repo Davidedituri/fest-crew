@@ -8,7 +8,7 @@ window.FESTCREW = {
   /* 1. Plak hier de Web-app-URL van je Google Apps Script
         (zie README.md, stap 3). Zolang dit leeg is, tonen de
         formulieren een melding dat ze nog niet gekoppeld zijn. */
-  FORM_ENDPOINT: "",
+  FORM_ENDPOINT: "https://script.google.com/macros/s/AKfycbwrWyL-ADLJF3va9ROKDWo_WwFiOpaQY0mIdOff6nZtEdVWS6ac-r69YU931lAKX5zoYA/exec",
 
   /* 2. Umami-statistieken (gratis, zonder cookies).
         Plak hier je Website ID uit umami.is (zie README.md). */
